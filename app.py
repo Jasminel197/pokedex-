@@ -19,7 +19,7 @@ move = json.load(moves)
 # print(data[0]['name'])
 def language():
 
-    language=input("english, chinese, french or japanese")
+    language=input("english, chinese, french or japanese ")
   
     if language == "english"or "french" or "japanese" or "chinese":
          for pokemon in data:

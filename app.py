@@ -15,7 +15,7 @@ move = json.load(moves)
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 
 
-#Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
+#Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/flying, show all fire and flying moves. HINT import the moves.json file too!
 # print(data[0]['name'])
 def language():
 
@@ -31,31 +31,33 @@ def language():
 def get_pokemon(language):
     list=[]
     search = input("What pokemon are you looking for? ")
-    found = False
 
     for pokemon in data:
-        if search.lower() in pokemon['name'][language][0].lower():
-            list.append(pokemon['name'][language])
-          
-            print(list)
-            return list
-    # if found == False:
-    #     print("No pokemon found.")
+        try:
+            if search.lower() in pokemon['name'][language][0].lower():
+                list.append(pokemon['name'][language])               
+        except KeyError:
+            continue
+    print(list)
 
-# language=language()
 language=language()
 get_pokemon(language)
 
-    
-  
+def final_choice():
+    choice = input("pick from the list")
+    for pokemon in data:
+        try:
+            if choice in pokemon["name"]["english"]:
+                print ["pokemon"]["moves"]
+        except KeyError:
+         continue
 
+final_choice()
 
 # def get_pokemon_moves(pokemon,language):
-
-#     print(move[language][pokemon])
-    
-#     language = language()
-#     pokemon=get_pokemon(language)
+#     for pokemon in moves:
+#         try:
+#             if pokemon in pokemon
 
 # get_pokemon_moves(pokemon,language)
 

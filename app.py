@@ -46,31 +46,19 @@ get_pokemon(language)
 def final_choice():
     choice = input("pick from the list")
     for pokemon in data:
-        try:
-            if choice in pokemon["name"]["english"]:
-                print ["pokemon"]["moves"]
-        except KeyError:
-         continue
-
+         if choice == pokemon["name"]["english"]:
+             type = (pokemon["type"])
+             print (pokemon["type"])
+             return type
 final_choice()
 
-# def get_pokemon_moves(pokemon,language):
-#     for pokemon in moves:
-#         try:
-#             if pokemon in pokemon
+def moves(type):
+    for pokemon in move:
+        if  type == (pokemon["type"]):
+            print (pokemon["ename"])
 
-# get_pokemon_moves(pokemon,language)
-
-# def get_pokemon():
-#     search=input("what pokemon do you want")
-#     found=False 
-#     for pokemon in data:
-#         if search in pokemon["name"]:
-#             print(pokemon["name"])
-#             found = True
-#     if found==False:
-#         print("No pokemon found")
-# get_pokemon()
+    type=final_choice()
+moves(type)
 
 # def get_pokemon_moves():
 #     x=get_pokemon()

@@ -48,17 +48,27 @@ def final_choice():
     for pokemon in data:
          if choice == pokemon["name"]["english"]:
              type = (pokemon["type"])
-             print (pokemon["type"])
+             print (type)
              return type
+
 final_choice()
 
 def moves(type):
-    for pokemon in move:
-        if  type == (pokemon["type"]):
-            print (pokemon["ename"])
-
+    move_list=[]
+    for poke in move:
+        try:
+            if type in poke["type"]:
+                move_list.append(poke["ename"])
+        except KeyError:
+            continue
+    print (move_list)
     type=final_choice()
+                   
 moves(type)
+
+
+ # for poke in move:
+    #    print (poke["ename"])
 
 # def get_pokemon_moves():
 #     x=get_pokemon()

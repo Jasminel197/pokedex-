@@ -53,23 +53,25 @@ def final_choice():
 
 final_choice()
 
-def moves(type):
+def moves():
     move_list=[]
-    for poke in move:
+    move=input("pokemon type? (choose 1 from list)")
+    for pokemon in move:
         try:
-            if type in poke["type"]:
-                move_list.append(poke["ename"])
+            if move in (pokemon["type"]):
+                move_list.append(pokemon["ename"])
         except KeyError:
-            continue
-    print (move_list)
-    type=final_choice()
-                   
-moves(type)
+                continue
+    print(move_list)
 
+moves()
 
- # for poke in move:
-    #    print (poke["ename"])
+# def yes():
+    
+#     for poke in move:
+#        print (poke["ename"])
 
+# yes()
 # def get_pokemon_moves():
 #     x=get_pokemon()
 #     language=language

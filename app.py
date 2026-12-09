@@ -55,10 +55,10 @@ final_choice()
 
 def moves():
     move_list=[]
-    move=input("pokemon type? (choose 1 from list)")
+    choice=input("pokemon type? (choose 1 from list)")
     for pokemon in move:
         try:
-            if move in (pokemon["type"]):
+            if choice in pokemon["type"]:
                 move_list.append(pokemon["ename"])
         except KeyError:
                 continue
